@@ -1,4 +1,5 @@
 from django.shortcuts import render
+
 from .models import Categoria
 
 
@@ -7,7 +8,7 @@ def index(request):
 
 
 def categoria(request):
-    categorias = Categoria.objects.all().order_by('ordem')
-    return render(request, 'categoria/lista.html', {
-        'categorias': categorias
-    })
+    contexto = {
+        'lista': Categoria.objects.all().order_by('-id'),
+    }
+    return render(request, 'categoria/lista.html',contexto)
