@@ -1,33 +1,38 @@
+
 {% extends 'base.html' %}
 
-{% block content %}
+{% block titulo_conteudo %}
+    Lista de Categorias
+{% endblock titulo_conteudo %}
 
-<div class="container mt-4">
-    <h2>Lista de Categorias</h2>
+{% block conteudo %}
 
-    <table class="table table-striped">
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Nome</th>
-                <th>Ordem</th>
-            </tr>
-        </thead>
+<div class="card shadow">
+    <div class="card-body">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nome</th>
+                    <th>Ordem</th>
+                </tr>
+            </thead>
 
-        <tbody>
-            {% for categoria in categorias %}
-            <tr>
-                <td>{{ categoria.id }}</td>
-                <td>{{ categoria.nome }}</td>
-                <td>{{ categoria.ordem }}</td>
-            </tr>
-            {% empty %}
-            <tr>
-                <td colspan="3">Nenhuma categoria cadastrada.</td>
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
+            <tbody>
+                {% for categoria in categorias %}
+                <tr>
+                    <td>{{ categoria.id }}</td>
+                    <td>{{ categoria.nome }}</td>
+                    <td>{{ categoria.ordem }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="3">Nenhuma categoria cadastrada.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
 </div>
 
-{% endblock %}
+{% endblock conteudo %}
