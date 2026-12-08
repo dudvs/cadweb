@@ -40,8 +40,11 @@
                      class="btn btn-warning">
                     Alterar
                 </button>
-                <a href="#" class="btn btn-danger" 
-                onclick="return confirm('Tem certeza que deseja remover este registro?');">Excluir</a>
+                <a href="{% url 'remover_categoria' item.id %}"
+                    class="btn btn-danger"
+                    onclick="return confirm('Tem certeza que deseja remover este registro?');">
+                     Excluir
+                </a>
             </td> 
         </tr>
         {% endfor %}

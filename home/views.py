@@ -44,3 +44,16 @@ def editar_categoria(request, id):
          form = CategoriaForm(instance=categoria)
     return render(request, 'categoria/formulario.html', {'form': form,})
 
+
+def remover_categoria(request, id):
+    categoria = Categoria.objects.get(pk=id)
+
+    if request.method == 'POST':
+        categoria.delete()
+        return redirect('categoria')
+
+    return render(request, 'categoria/remover.html', {
+        'categoria': categoria,
+    })
+
+
