@@ -56,4 +56,11 @@ def remover_categoria(request, id):
         'categoria': categoria,
     })
 
+def detalhes_categoria(request, id):
+    categoria = Categoria.objects.get(pk=id)
 
+    contexto = {
+        'categoria': categoria,
+    }
+
+    return render(request, 'categoria/detalhes.html', contexto)
