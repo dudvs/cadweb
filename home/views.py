@@ -1,6 +1,6 @@
 from django.shortcuts import render
 
-from .models import Categoria
+from .models import *
 
 
 def index(request):
