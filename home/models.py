@@ -16,12 +16,12 @@ class Cliente(models.Model):
     def __str__(self):
         return self.nome
 
-@property
-def datanascimento(self):
-    """Retorna a data de nascimento no formato DD/MM/AAAA"""
-    if self.datanasc:
-        return self.datanasc.strftime('%d/%m/%Y')
-    return None
+    @property
+    def datanascimento(self):
+        """Retorna a data de nascimento no formato DD/MM/AAAA"""
+        if self.datanasc:
+            return self.datanasc.strftime('%d/%m/%Y')
+        return None 
     
 
     
