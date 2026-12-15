@@ -16,6 +16,27 @@ def categoria(request):
     }
     return render(request, 'categoria/lista.html', contexto)
 
+def cliente(request):
+    contexto = {
+        'lista': Cliente.objects.all().order_by('-id'),
+    }
+    return render(request, 'cliente/lista.html', contexto)
+
+def form_cliente(request):
+    if request.method == 'POST':
+        form = ClienteForm(request.POST)
+
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Cliente cadastrado com sucesso!')
+            return redirect('cliente')
+    else:
+        form = ClienteForm()
+
+    contexto = {'form': form,}
+
+    return render(request, 'cliente/formulario.html', contexto)
+
 
 def form_categoria(request):
     if request.method == 'POST':

@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block titulo_conteudo %}
+    Formulário de Cliente
+{% endblock titulo_conteudo %}
+
+{% block conteudo %}
+
+<form method="post">
+    {% csrf_token %}
+
+    {% if form.errors %}
+        <ul class="alert alert-danger">
+            {% for field, errors in form.errors.items %}
+                {% for error in errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    <p>
+        <label for="id_nome">Nome:</label>
+        {{ form.nome }}
+    </p>
+
+    <p>
+        <label for="id_cpf">CPF:</label>
+        {{ form.cpf }}
+    </p>
+
+    <p>
+        <label for="id_datanasc">Data de Nascimento:</label>
+        {{ form.datanasc }}
+    </p>
+
+    <button class="btn btn-primary" type="submit">Enviar</button>
+</form>
+
+{% endblock conteudo %}
