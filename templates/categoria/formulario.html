@@ -9,6 +9,17 @@
 
 <form method="post">
     {% csrf_token %}
+    {% if form.errors %}
+    
+        <ul class="alert alert-danger">
+            {% for field, errors in form.errors.items %}
+                {% for error in errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            {% endfor %}
+    
+        </ul>
+    {% endif %}
 
     <p>
         <label for="id_nome">Nome:</label>
