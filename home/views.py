@@ -1,5 +1,6 @@
 
 from django.shortcuts import render, redirect
+from django.contrib import messages
 
 from .models import *
 from .forms import *
@@ -19,9 +20,9 @@ def categoria(request):
 def form_categoria(request):
     if request.method == 'POST':
         form = CategoriaForm(request.POST)
-
         if form.is_valid():
             form.save()
+            messages.success(request, 'Operação realizada com Sucesso')
             return redirect('categoria')
     else:
         form = CategoriaForm()
