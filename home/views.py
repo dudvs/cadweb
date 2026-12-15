@@ -37,6 +37,39 @@ def form_cliente(request):
 
     return render(request, 'cliente/formulario.html', contexto)
 
+def editar_cliente(request, id):
+    try:
+        cliente = Cliente.objects.get(pk=id)
+    except Cliente.DoesNotExist:
+        messages.error(request, 'Registro não encontrado')
+        return redirect('cliente')
+
+    if request.method == 'POST':
+        form = ClienteForm(request.POST, instance=cliente)
+
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Cliente alterado com sucesso!')
+            return redirect('cliente')
+    else:
+        form = ClienteForm(instance=cliente)
+
+    return render(request, 'cliente/formulario.html', {'form': form})
+
+def remover_cliente(request, id):
+    try:
+        cliente = Cliente.objects.get(pk=id)
+    except Cliente.DoesNotExist:
+        messages.error(request, 'Registro não encontrado')
+        return redirect('cliente')
+
+    if request.method == 'POST':
+        cliente.delete()
+        messages.success(request, 'Cliente removido com sucesso!')
+        return redirect('cliente')
+
+    return render(request, 'cliente/remover.html', {'cliente': cliente})
+
 
 def form_categoria(request):
     if request.method == 'POST':
